@@ -4,9 +4,8 @@
 -- Umändern des Befehls von /mcrgreet auf /sayhi
 -- warum mit /saybye nicht auch eine Verabschiedung nach gleichem Muster realisieren...
 
-local function GREETCMD()
+local function MCRHI()
 	TIME = date("%H");
-
 	--Merge array (Sources: The localized variant of mcr_greettxt_xxYY.lua and mcr_customtxt.lua (Cust suffix))
 	if #DayTXTCust ~= 0 then
 		for i = 1, #DayTXTCust do
@@ -40,18 +39,41 @@ local function GREETCMD()
 	else												GREETTXT = EveTXT[math.random(#EveTXT)];
 	end;
 
--- Output
+	-- Output
 	C_ChatInfo.SendChatMessage(GREETTXT, "GUILD");
-
-
 end;
 
-local function SENDOFF()
+local function MCRBYE()
 	print("Bye gesagt");
 end;
 
+local function MCRGREETCONFIG()
+	print("Hier sollte jetzt eine Konfigurationsoberfläche erscheinen")
+end;
+
+-- Handlers for the /mc subcommands
+local handlers = {
+    sayhi    = function() MCRHI() end,
+    saybye    = function() MCRBYE() end,
+    config   = function() MCRGREETCONFIG() end,
+}
+
 SLASH_SAYHI1 = "/sayhi"
-	SlashCmdList["SAYHI"] = GREETCMD;
+	SlashCmdList["SAYHI"] = MCRHI;
 
 SLASH_SAYBYE1 = "/saybye"
-	SlashCmdList["SAYBYE"] = SENDOFF;
+	SlashCmdList["SAYBYE"] = MCRBYE;
+
+SLASH_MCRGREET11 = "/MCRGREET"
+SlashCmdList["MCRGREET"] = function(msg)
+    msg = strtrim(msg or "")
+    local cmd, rest = msg:match("^(%S*)%s*(.*)$")
+    cmd = cmd:lower()
+
+    local handler = handlers[cmd]
+    if handler then
+        handler(rest)
+    else
+        print("Usage: /MCRGREET <sayhi|saybye|config>")
+    end
+end
