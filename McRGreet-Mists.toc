@@ -8,5 +8,6 @@
 ## X-ReleaseDate: 2026-11-25
 
 locales\Locales.xml
-mcrgreet.lua
 mcrcustomtxt.lua
+mcrfunctions.lua
+mcrgreet.lua
