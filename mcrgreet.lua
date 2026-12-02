@@ -40,7 +40,11 @@ local function MCRHI()
 	end;
 
 	-- Output
-	C_ChatInfo.SendChatMessage(GREETTXT, "GUILD");
+	-- Send the greeting message to the guild chat
+	-- zum Testen Systemmeldung
+	-- C_ChatInfo.SendChatMessage(GREETTXT, "GUILD");
+	print(GREETTXT);
+
 end;
 
 local function MCRBYE()
@@ -51,10 +55,10 @@ local function MCRGREETCONFIG()
 	print("Hier sollte jetzt eine Konfigurationsoberfläche erscheinen")
 end;
 
--- Handlers for the /mc subcommands
+-- Handlers for the /mcrgreet subcommands
 local handlers = {
-    sayhi    = function() MCRHI() end,
-    saybye    = function() MCRBYE() end,
+    hi    = function() MCRHI() end,
+    bye    = function() MCRBYE() end,
     config   = function() MCRGREETCONFIG() end,
 }
 
@@ -64,7 +68,7 @@ SLASH_SAYHI1 = "/sayhi"
 SLASH_SAYBYE1 = "/saybye"
 	SlashCmdList["SAYBYE"] = MCRBYE;
 
-SLASH_MCRGREET11 = "/MCRGREET"
+SLASH_MCRGREET1 = "/mcrgreet"
 SlashCmdList["MCRGREET"] = function(msg)
     msg = strtrim(msg or "")
     local cmd, rest = msg:match("^(%S*)%s*(.*)$")
@@ -74,6 +78,6 @@ SlashCmdList["MCRGREET"] = function(msg)
     if handler then
         handler(rest)
     else
-        print("Usage: /MCRGREET <sayhi|saybye|config>")
+        print("Usage: /mcrgreet <hi|bye|config>")
     end
 end
