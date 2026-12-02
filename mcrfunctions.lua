@@ -1,7 +1,12 @@
 local addonName, ns = ...
 
+local function CHECKWHENLOGGEDOFF()
+    -- Wert aus den saved Variablen herauslesen.
+    local LogoffTime = time() -- aktuell noch die aktuelle Uhrzeit als Platzhalter
+    return LogoffTime;
+end
+
 function ns.MCRHI()
-	TIME = date("%H");
 	--Merge array (Sources: The localized variant of mcr_greettxt_xxYY.lua and mcr_customtxt.lua (Cust suffix))
 	if #DayTXTCust ~= 0 then
 		for i = 1, #DayTXTCust do
@@ -29,10 +34,11 @@ function ns.MCRHI()
 
 
 	-- Determine time of day
-	if	(TIME >= "04" and TIME <  "11") then 			GREETTXT = MorTXT[math.random(#MorTXT)];
-	elseif	(TIME >= "11" and TIME <= "13") then 		GREETTXT = NooTXT[math.random(#NooTXT)];
-	elseif	(TIME >  "13" and TIME <= "17") then		GREETTXT = DayTXT[math.random(#DayTXT)];
-	else												GREETTXT = EveTXT[math.random(#EveTXT)];
+    TIME = date("%H");
+	if	    (TIME >= "04" and TIME <  "11") then GREETTXT = MorTXT[math.random(#MorTXT)];
+	elseif  (TIME >= "11" and TIME <= "13") then GREETTXT = NooTXT[math.random(#NooTXT)];
+	elseif	(TIME >  "13" and TIME <= "17") then GREETTXT = DayTXT[math.random(#DayTXT)];
+    else                                         GREETTXT = EveTXT[math.random(#EveTXT)];
 	end;
 
 	-- Output
@@ -44,9 +50,10 @@ function ns.MCRHI()
 end;
 
 function ns.MCRBYE()
-	print("Bye gesagt");
+    -- wird über den logout event getriggert
+	print("Bye gesagt um " .. CHECKWHENLOGGEDOFF());
 end;
 
-function ns.MCRGREETCONFIG()
+function ns.MCRGREETCONF()
 	print("Hier sollte jetzt eine Konfigurationsoberfläche erscheinen")
 end;

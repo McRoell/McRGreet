@@ -2,9 +2,9 @@ local _, ns = ...
 
 -- Handlers for the /mcrgreet subcommands
 local handlers = {
-    hi    = function() ns.MCRHI() end,
-    bye    = function() ns.MCRBYE() end,
-    config   = function() ns.MCRGREETCONFIG() end,
+    hi		= function() ns.MCRHI() end,
+    bye		= function() ns.MCRBYE() end,
+    config	= function() ns.MCRGREETCONF() end,
 }
 
 SLASH_SAYHI1 = "/sayhi"
